@@ -48,7 +48,7 @@ public class Trip {
     @OneToMany(mappedBy = "trip", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Match> matches = new ArrayList<>();
 
-    // --- Constructeurs ---
+
     public Trip() {}
     public Trip(String title, LocalDate startDate, LocalDate endDate, double estimatedBudget, User user) {
         this.title = title;
@@ -58,7 +58,7 @@ public class Trip {
         this.user = user;
     }
 
-    // --- Getters & Setters ---
+
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
     public String getTitle() { return title; }
@@ -86,7 +86,8 @@ public class Trip {
     public List<Match> getMatches() { return matches; }
     public void setMatches(List<Match> matches) { this.matches = matches; }
 
-    // --- Méthodes utilitaires ---
+
+
     public int getTotalDays() {
         return (int) (endDate.toEpochDay() - startDate.toEpochDay()) + 1;
     }

@@ -28,19 +28,19 @@
 
 <nav>
     <h2>Trip Planner</h2>
-    <a href="dashboard">🏠 Tableau de bord</a>
-    <a href="trips?action=list">🌍 Mes voyages</a>
-    <a href="logout">🚪 Déconnexion</a>
+    <a href="dashboard"> Tableau de bord</a>
+    <a href="trips?action=list"> Mes voyages</a>
+    <a href="logout"> Déconnexion</a>
 </nav>
 
 <div class="main">
     <header>
-        <h1>Bienvenue, ${sessionScope.user.fullName}</h1>
-        <a href="trips?action=create" class="btn">➕ Créer un voyage</a>
+        <h1>Bienvenue, ${sessionScope.utilisateur.fullName}</h1>
+        <a href="manageTrip?action=add" class="btn">➕ Créer un voyage</a>
     </header>
 
     <div class="section">
-        <h2>🌍 Mes Voyages</h2>
+        <h2> Mes Voyages</h2>
         <c:choose>
             <c:when test="${empty trips}">
                 <p>Aucun voyage pour l’instant.</p>
@@ -49,38 +49,39 @@
                 <c:forEach var="trip" items="${trips}">
                     <div class="trip-card">
                         <strong>${trip.title}</strong> <br>
-                        📅 Du ${trip.startDate} au ${trip.endDate} <br>
-                        💰 Budget : ${trip.estimatedBudget} MAD
+                         Du ${trip.startDate} au ${trip.endDate} <br>
+                         Budget : ${trip.estimatedBudget} MAD
 
-                        <h4>🏨 Hébergements</h4>
+                        <h4> Hébergements</h4>
                         <c:forEach var="acc" items="${accommodationsMap[trip.id]}">
                             <p>${acc.name} - ${acc.address}</p>
                         </c:forEach>
 
-                        <h4>🎯 Activités</h4>
+                        <h4>Activités</h4>
                         <c:forEach var="act" items="${activitiesMap[trip.id]}">
                             <p>${act.name} - ${act.destination.city} - ${act.price} MAD</p>
                         </c:forEach>
 
-                        <h4>🚗 Transports</h4>
+                        <h4> Transports</h4>
                         <c:forEach var="tr" items="${transportationsMap[trip.id]}">
                             <p>${tr.type}: ${tr.departure} → ${tr.arrival} (${tr.departureTime})</p>
                         </c:forEach>
 
-                        <h4>⚽ Matchs</h4>
+                        <h4> Matchs</h4>
                         <c:forEach var="m" items="${matchesMap[trip.id]}">
                             <p>${m.teamA} vs ${m.teamB} - Stade: ${m.stadium} - ${m.date} ${m.time}</p>
                         </c:forEach>
 
-                        <h4>🏟️ Événements</h4>
+                        <h4> Événements</h4>
                         <c:forEach var="e" items="${eventsMap[trip.id]}">
                             <p>${e.name} - ${e.venue} - ${e.startTime}</p>
                         </c:forEach>
 
                         <div class="trip-links">
                             <a href="planning?tripId=${trip.id}">🗺 Voir Planning</a>
-                            <a href="trips?action=edit&id=${trip.id}">✏ Modifier</a>
-                            <a href="trips?action=delete&id=${trip.id}" onclick="return confirm('Supprimer ce voyage ?')">🗑 Supprimer</a>
+                            <a href="manageTrip?action=edit&id=${trip.id}">✏ Modifier</a>
+                            <a href="manageTrip?action=delete&id=${trip.id}" onclick="return confirm('Supprimer ce voyage ?')">🗑 Supprimer</a>
+
                         </div>
                     </div>
                 </c:forEach>

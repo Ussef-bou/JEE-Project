@@ -15,12 +15,13 @@ public class TripDAO {
         Trip trip = session.get(Trip.class, id);
 
         if (trip != null) {
-            // ⚡ Force le chargement de toutes les relations avant fermeture
+
             Hibernate.initialize(trip.getActivities());
             Hibernate.initialize(trip.getAccommodations());
             Hibernate.initialize(trip.getEvents());
             Hibernate.initialize(trip.getTransportations());
             Hibernate.initialize(trip.getDestinations());
+            Hibernate.initialize(trip.getMatches());
         }
 
         session.close();

@@ -56,16 +56,16 @@
 
     <div class="navbar-right">
         <ul>
-            <li><a href="${pageContext.request.contextPath}/dashboard">🏠 Accueil</a></li>
-            <li><a href="${pageContext.request.contextPath}/manageUser?action=list">👥 Utilisateurs</a></li>
-            <li><a href="${pageContext.request.contextPath}/trips?action=list">🌍 Voyages</a></li>
-            <li><a href="${pageContext.request.contextPath}/adminActivities?action=list">🎯 Activités</a></li>
-            <li><a href="${pageContext.request.contextPath}/adminEvent?action=list">🏟️ Événements</a></li>
-            <li><a href="${pageContext.request.contextPath}/adminDestinations?action=list">📍 Destinations</a></li>
-            <li><a href="${pageContext.request.contextPath}/adminAccommodations?action=list">🏨 Hébergements</a></li>
-            <li><a href="${pageContext.request.contextPath}/adminTransportations?action=list">🚗 Transports</a></li>
-            <li><a href="${pageContext.request.contextPath}/adminmatches?action=list">⚽ Matchs</a></li>
-            <li><a href="${pageContext.request.contextPath}/logout">🚪 Déconnexion</a></li>
+            <li><a href="${pageContext.request.contextPath}/admin/dashboard"> Accueil</a></li>
+            <li><a href="${pageContext.request.contextPath}/manageUser?action=list"> Utilisateurs</a></li>
+            <li><a href="${pageContext.request.contextPath}/trips?action=list"> Voyages</a></li>
+            <li><a href="${pageContext.request.contextPath}/adminActivities?action=list"> Activités</a></li>
+            <li><a href="${pageContext.request.contextPath}/adminEvent?action=list"> Événements</a></li>
+            <li><a href="${pageContext.request.contextPath}/adminDestinations?action=list"> Destinations</a></li>
+            <li><a href="${pageContext.request.contextPath}/adminAccommodations?action=list"> Hébergements</a></li>
+            <li><a href="${pageContext.request.contextPath}/adminTransportations?action=list"> Transports</a></li>
+            <li><a href="${pageContext.request.contextPath}/adminmatches?action=list"> Matchs</a></li>
+            <li><a href="${pageContext.request.contextPath}/logout"> Déconnexion</a></li>
         </ul>
     </div>
 </nav>

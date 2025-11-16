@@ -28,7 +28,20 @@ public class Match {
     @JoinColumn(name = "trip_id")
     private Trip trip;
 
-    // Getters & Setters
+    public Match() {}
+
+
+    public Match(String teamA, String teamB, Stade stade, LocalDate date,
+                 LocalTime time, String tournament, Trip trip) {
+        this.teamA = teamA;
+        this.teamB = teamB;
+        this.stade = stade;
+        this.date = date;
+        this.time = time;
+        this.tournament = tournament;
+        this.trip = trip;
+    }
+
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 
@@ -52,6 +65,7 @@ public class Match {
     }
 
     public void setTournament(String tournament) { this.tournament = tournament; }
+    public String getTournament() { return tournament; }
 
     public Trip getTrip() { return trip; }
     public void setTrip(Trip trip) { this.trip = trip; }

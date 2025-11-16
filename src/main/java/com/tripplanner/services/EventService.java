@@ -12,7 +12,7 @@ public class EventService {
 
     private final EventDAO eventDAO = new EventDAO();
 
-    // --- Création pour l'utilisateur (lié à un trip et destination) ---
+
     public Event createUserEvent(String name, String type, LocalDateTime start, LocalDateTime end,
                                  String venue, double price, String description,
                                  Trip trip, Destination destination) {

@@ -21,12 +21,12 @@ public class Destination {
     private String description;
 
     @Column(length = 100)
-    private String category; // Exemple : "Tourisme", "CAN 2025", "Affaires"
+    private String category;
 
-    // --- Relations ---
+
     @ManyToOne
     @JoinColumn(name = "trip_id")
-    private Trip trip; // peut être null si admin crée destination globale
+    private Trip trip;
 
     @OneToMany(mappedBy = "destination", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Activity> activities = new ArrayList<>();
@@ -42,10 +42,9 @@ public class Destination {
     )
     private List<Event> events = new ArrayList<>();
 
-    // --- Constructeurs ---
     public Destination() {}
 
-    // Constructeur pratique pour créer une destination liée à un trip
+
     public Destination(String city, String country, String description, String category, Trip trip) {
         this.city = city;
         this.country = country;
@@ -54,7 +53,7 @@ public class Destination {
         this.trip = trip;
     }
 
-    // --- Getters / Setters ---
+
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 

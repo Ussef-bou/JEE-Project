@@ -9,13 +9,7 @@ public class PlanningService {
 
     private final TripDAO tripDAO = new TripDAO();
 
-    /**
-     * Génère le planning optimisé pour un voyage.
-     *
-     * @param tripId     l'ID du voyage
-     * @param typeFilter type d'activité à filtrer (null = toutes)
-     * @return Map<"Jour X", Liste des éléments du planning>
-     */
+
     public Map<String, List<String>> generateOptimizedPlanning(Long tripId, String typeFilter) {
         Trip trip = tripDAO.findById(tripId);
         Map<String, List<String>> planning = new LinkedHashMap<>();

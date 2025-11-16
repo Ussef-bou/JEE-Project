@@ -69,7 +69,7 @@
     <c:forEach var="t" items="${trips}">
         <tr>
             <td>${t.id}</td>
-            <td>${t.name}</td>
+            <td>${t.title}</td>
             <td>${t.startDate}</td>
             <td>${t.endDate}</td>
             <td>${t.estimatedBudget}</td>

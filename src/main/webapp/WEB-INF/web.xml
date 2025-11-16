@@ -7,12 +7,7 @@
 
   <display-name>TripPlannerApp</display-name>
 
-  <!-- Servlets -->
 
-
-
-
-  <!-- Servlet mappings -->
 
 
 
@@ -20,7 +15,6 @@
     <welcome-file>login</welcome-file>
   </welcome-file-list>
 
-  <!-- JSTL: Pas besoin de tld si Maven gère les dépendances -->
-  <!-- Tu peux supprimer l'ancien jsp-config / taglib -->
+
 
 </web-app>

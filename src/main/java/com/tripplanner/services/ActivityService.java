@@ -13,7 +13,7 @@ public class ActivityService {
 
     private final ActivityDAO activityDAO = new ActivityDAO();
 
-    // --- Méthode Admin (création sans Trip ni Event) ---
+
     public Activity createActivityAdmin(String name, String category, double price, String description, String city,Destination destination) {
         Activity activity = new Activity();
         activity.setName(name);
@@ -21,18 +21,19 @@ public class ActivityService {
         activity.setPrice(price);
         activity.setDescription(description);
         activity.setCity(city);
-        activity.setDestination(null);
-        activity.setTrip(null);  // admin
-        activity.setEvent(null); // admin
+        activity.setDestination(destination);
+        activity.setTrip(null);
+        activity.setEvent(null);
         activityDAO.save(activity);
         return activity;
     }
 
-    // --- Méthodes existantes inchangées ---
+
     public Activity createActivity(String name, String category, double price, String description,
                                    LocalDateTime startTime, LocalDateTime endTime,
                                    Destination destination, Event event, Trip trip) {
-        Activity activity = new Activity(name, category, price, description, startTime, endTime, trip);
+        Activity activity = new Activity(name, category, price, description, startTime, endTime, trip, destination.getCity());
+
         activity.setDestination(destination);
         activity.setEvent(event);
         activityDAO.save(activity);

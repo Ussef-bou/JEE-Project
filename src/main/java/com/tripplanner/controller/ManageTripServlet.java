@@ -1,15 +1,12 @@
 package com.tripplanner.controller;
 
-import com.tripplanner.models.*;
+import com.tripplanner.models.Trip;
+import com.tripplanner.models.User;
 import com.tripplanner.services.TripService;
 import com.tripplanner.services.UserService;
-
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
-import jakarta.servlet.http.HttpServlet;
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
-
+import jakarta.servlet.http.*;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
@@ -36,7 +33,7 @@ public class ManageTripServlet extends HttpServlet {
                 request.setAttribute("trip", trip);
             }
 
-            request.getRequestDispatcher("/WEB-INF/views/admin/tripForm.jsp").forward(request, response);
+            request.getRequestDispatcher("/WEB-INF/views/trips/form.jsp").forward(request, response);
             return;
         }
 
@@ -47,10 +44,17 @@ public class ManageTripServlet extends HttpServlet {
             return;
         }
 
-        // Liste de tous les voyages
+        if ("details".equals(action)) {
+            Long id = Long.parseLong(request.getParameter("id"));
+            Trip trip = tripService.getTripById(id);
+            request.setAttribute("trip", trip);
+            request.getRequestDispatcher("/WEB-INF/views/trips/details.jsp").forward(request, response);
+            return;
+        }
+
         List<Trip> trips = tripService.getAllTrips();
         request.setAttribute("trips", trips);
-        request.getRequestDispatcher("/WEB-INF/views/admin/tripList.jsp").forward(request, response);
+        request.getRequestDispatcher("/WEB-INF/views/trips/list.jsp").forward(request, response);
     }
 
     @Override
@@ -63,23 +67,24 @@ public class ManageTripServlet extends HttpServlet {
         LocalDate endDate = LocalDate.parse(request.getParameter("endDate"), formatter);
         Long userId = Long.parseLong(request.getParameter("userId"));
         User user = userService.getUserById(userId);
+        double estimatedBudget = Double.parseDouble(request.getParameter("estimatedBudget"));
 
-        // Récupérer les IDs d’événements sélectionnés
-        String[] eventIdsParam = request.getParameterValues("eventIds");
-        List<Long> eventIds = new ArrayList<>();
-        if (eventIdsParam != null) {
-            for (String s : eventIdsParam) eventIds.add(Long.parseLong(s));
-        }
-
-        // Récupérer les IDs de destinations sélectionnées
         String[] destinationIdsParam = request.getParameterValues("destinationIds");
         List<Long> destinationIds = new ArrayList<>();
         if (destinationIdsParam != null) {
             for (String s : destinationIdsParam) destinationIds.add(Long.parseLong(s));
         }
 
+        String[] eventIdsParam = request.getParameterValues("eventIds");
+        List<Long> eventIds = new ArrayList<>();
+        if (eventIdsParam != null) {
+            for (String s : eventIdsParam) eventIds.add(Long.parseLong(s));
+        }
+
         if ("add".equals(action)) {
-            tripService.createTrip(title, startDate, endDate, user, eventIds, destinationIds);
+            Trip trip = tripService.createTrip(title, startDate, endDate, user, destinationIds, eventIds);
+            trip.setEstimatedBudget(estimatedBudget);
+            tripService.updateTrip(trip);
         } else if ("edit".equals(action)) {
             Long tripId = Long.parseLong(request.getParameter("id"));
             Trip trip = tripService.getTripById(tripId);
@@ -87,9 +92,9 @@ public class ManageTripServlet extends HttpServlet {
             trip.setStartDate(startDate);
             trip.setEndDate(endDate);
             trip.setUser(user);
-            trip.setEvents(tripService.getAllEvents()); // ou garder les events sélectionnés selon la logique
-            trip.setDestinations(tripService.getAllDestinations()); // ou garder les destinations sélectionnées
-            trip.setEstimatedBudget(trip.calculateTotalBudget());
+            trip.setDestinations(tripService.getAllDestinations());
+            trip.setEvents(tripService.getAllEvents());
+            trip.setEstimatedBudget(estimatedBudget);
             tripService.updateTrip(trip);
         }
 

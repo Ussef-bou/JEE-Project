@@ -5,70 +5,80 @@ import com.tripplanner.services.*;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
-import jakarta.servlet.http.HttpServlet;
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
-import jakarta.servlet.http.HttpSession;
-
+import jakarta.servlet.http.*;
 import java.io.IOException;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
-@WebServlet("/dashboard")
+@WebServlet("/admin/dashboard")
 public class DashboardServlet extends HttpServlet {
 
+    private final UserService userService = new UserService();
     private final TripService tripService = new TripService();
-    private final PlanningService planningService = new PlanningService();
     private final AccommodationService accommodationService = new AccommodationService();
     private final ActivityService activityService = new ActivityService();
     private final TransportationService transportationService = new TransportationService();
-    private final MatchService matchService = new MatchService();
     private final EventService eventService = new EventService();
+    private final DestinationService destinationService = new DestinationService();
+    private final MatchService matchService = new MatchService();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
         HttpSession session = request.getSession();
-        User user = (User) session.getAttribute("utilisateur");
+        User admin = (User) session.getAttribute("utilisateur");
 
-        if (user == null) {
+        if (admin == null) {
             response.sendRedirect("login");
             return;
         }
 
-        // Récupérer les voyages de l'utilisateur
-        List<Trip> trips = tripService.getTripsByUser(user);
+        // ---- Utilisateurs ----
+        List<User> users = userService.getAllUsers();
+        request.setAttribute("users", users);
+
+        // ---- Voyages ----
+        List<Trip> trips = tripService.getAllTrips();
         request.setAttribute("trips", trips);
 
-        // Maps pour chaque type d'élément par voyage
-        Map<Long, List<Accommodation>> accommodationsMap = new HashMap<>();
-        Map<Long, List<Activity>> activitiesMap = new HashMap<>();
-        Map<Long, List<Transportation>> transportationsMap = new HashMap<>();
-        Map<Long, List<Match>> matchesMap = new HashMap<>();
-        Map<Long, List<Event>> eventsMap = new HashMap<>();
-        Map<Long, Map<String, List<String>>> planningMap = new HashMap<>();
+        // ---- Destinations Admin (sans Trip) ----
+        List<Destination> destinations = destinationService.getAll().stream()
+                .filter(d -> d.getTrip() == null)
+                .toList();
+        request.setAttribute("destinations", destinations);
 
-        for (Trip trip : trips) {
-            Long tripId = trip.getId();
+        // ---- Hébergements Admin (sans Trip) ----
+        List<Accommodation> accommodations = accommodationService.getAll().stream()
+                .filter(a -> a.getTrip() == null)
+                .toList();
+        request.setAttribute("accommodations", accommodations);
 
-            accommodationsMap.put(tripId, accommodationService.getByTrip(tripId));
-            activitiesMap.put(tripId, activityService.getActivitiesByTrip(tripId));
-            transportationsMap.put(tripId, transportationService.getTransportationsByTrip(tripId));
-            matchesMap.put(tripId, matchService.getMatchesByTrip(tripId));
-            eventsMap.put(tripId, eventService.getEventsByTrip(tripId));
-            planningMap.put(tripId, planningService.generateOptimizedPlanning(tripId, null));
-        }
+        // ---- Activités Admin (sans Trip) ----
+        List<Activity> activities = activityService.getAllActivities().stream()
+                .filter(a -> a.getTrip() == null)
+                .toList();
+        request.setAttribute("activities", activities);
 
-        request.setAttribute("accommodationsMap", accommodationsMap);
-        request.setAttribute("activitiesMap", activitiesMap);
-        request.setAttribute("transportationsMap", transportationsMap);
-        request.setAttribute("matchesMap", matchesMap);
-        request.setAttribute("eventsMap", eventsMap);
-        request.setAttribute("planningMap", planningMap);
+        // ---- Transports Admin (sans Trip) ----
+        List<Transportation> transportations = transportationService.getAllTransportations().stream()
+                .filter(t -> t.getTrip() == null)
+                .toList();
+        request.setAttribute("transportations", transportations);
 
-        request.getRequestDispatcher("/WEB-INF/views/dashboard.jsp")
+        // ---- Événements Admin (sans Trip) ----
+        List<Event> events = eventService.getAllEvents().stream()
+                .filter(e -> e.getTrip() == null)
+                .toList();
+        request.setAttribute("events", events);
+
+        // ---- Matchs Admin (sans Trip) ----
+        List<Match> matches = matchService.getAllMatches().stream()
+                .filter(m -> m.getTrip() == null)
+                .toList();
+        request.setAttribute("matches", matches);
+
+        // Forward vers JSP
+        request.getRequestDispatcher("/WEB-INF/views/admin/dashboard.jsp")
                 .forward(request, response);
     }
 }

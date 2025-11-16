@@ -11,7 +11,7 @@ public class Transportation {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String type; // Exemple : Avion, Train, Bus
+    private String type;
     private String departure;
     private String arrival;
     private double price;
@@ -26,11 +26,13 @@ public class Transportation {
     @JoinColumn(name = "trip_id")
     private Trip trip;
 
-    // --- Constructeurs ---
+
     public Transportation() {}
 
-    public Transportation(String type, String company, double price, String departure, String arrival
-            ,LocalDateTime departureTime,LocalDateTime arrivalTime, Trip trip) {
+    public Transportation(String type, String company, double price,
+                          String departure, String arrival,
+                          LocalDateTime departureTime, LocalDateTime arrivalTime,
+                          Trip trip, String city) {
         this.type = type;
         this.company = company;
         this.price = price;
@@ -39,10 +41,12 @@ public class Transportation {
         this.departureTime = departureTime;
         this.arrivalTime = arrivalTime;
         this.trip = trip;
+        this.city = city;
     }
 
 
-    // --- Getters & Setters ---
+
+
     public Long getId() { return id; }
     public String getType() { return type; }
     public String getDeparture() { return departure; }

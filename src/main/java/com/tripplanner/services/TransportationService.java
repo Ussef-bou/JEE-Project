@@ -1,7 +1,7 @@
 package com.tripplanner.services;
 
 import com.tripplanner.dao.TransportationDAO;
-import com.tripplanner.models.Destination;
+
 import com.tripplanner.models.Transportation;
 import com.tripplanner.models.Trip;
 
@@ -12,28 +12,36 @@ public class TransportationService {
 
     private final TransportationDAO dao = new TransportationDAO();
 
-    public Transportation createTransportationAdmin(String type, String company, double price, String city) {
+    public Transportation createTransportationAdmin(String type, String company, double price,
+                                                    String departure, String arrival, String city) {
         Transportation t = new Transportation();
         t.setType(type);
         t.setCompany(company);
         t.setPrice(price);
+        t.setDeparture(departure);
+        t.setArrival(arrival);
         t.setCity(city);
-        t.setTrip(null); // admin
+        t.setTrip(null);
         dao.save(t);
         return t;
     }
 
 
-    // --- Méthodes existantes inchangées ---
+
     public Transportation createTransportation(String type, String company, double price,
                                                String departure, String arrival,
                                                LocalDateTime departureTime, LocalDateTime arrivalTime,
                                                Trip trip) {
-        Transportation t = new Transportation(type, company, price, departure, arrival, departureTime, arrivalTime, trip);
-        if (trip != null) t.setTrip(trip);
+
+
+        String city = trip.getDestinations().isEmpty() ? null : trip.getDestinations().get(0).getCity();
+
+        Transportation t = new Transportation(type, company, price, departure, arrival, departureTime, arrivalTime, trip, city);
+
         dao.save(t);
         return t;
     }
+
 
     public Transportation getTransportationById(Long id) {
         return dao.findById(id);

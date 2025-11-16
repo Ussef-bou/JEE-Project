@@ -28,9 +28,10 @@
             <tr>
                 <td>${t.id}</td>
                 <td>${t.type}</td>
-                <td>${t.depart}</td>
-                <td>${t.arrivee}</td>
-                <td>${t.prix}</td>
+                <td>${t.departure}</td>
+                <td>${t.arrival}</td>
+                <td>${t.price}</td>
+
                 <td>
                     <a href="adminTransportations?action=edit&id=${t.id}" class="btn-edit">✏️</a>
                     <a href="adminTransportations?action=delete&id=${t.id}" class="btn-delete"

@@ -18,7 +18,7 @@
   </properties>
 
   <dependencies>
-    <!-- Jakarta Servlet API -->
+
     <dependency>
       <groupId>jakarta.servlet</groupId>
       <artifactId>jakarta.servlet-api</artifactId>
@@ -26,7 +26,6 @@
       <scope>provided</scope>
     </dependency>
 
-    <!-- Jakarta JSP API -->
     <dependency>
       <groupId>jakarta.servlet.jsp</groupId>
       <artifactId>jakarta.servlet.jsp-api</artifactId>
@@ -34,7 +33,6 @@
       <scope>provided</scope>
     </dependency>
 
-    <!-- JSTL API - COMPILE scope pour Smart Tomcat -->
     <dependency>
       <groupId>jakarta.servlet.jsp.jstl</groupId>
       <artifactId>jakarta.servlet.jsp.jstl-api</artifactId>
@@ -42,7 +40,6 @@
       <scope>compile</scope>
     </dependency>
 
-    <!-- JSTL Implementation - COMPILE scope pour Smart Tomcat -->
     <dependency>
       <groupId>org.glassfish.web</groupId>
       <artifactId>jakarta.servlet.jsp.jstl</artifactId>
@@ -50,7 +47,7 @@
       <scope>compile</scope>
     </dependency>
 
-    <!-- Hibernate Core -->
+
     <dependency>
       <groupId>org.hibernate.orm</groupId>
       <artifactId>hibernate-core</artifactId>
@@ -71,7 +68,7 @@
       <version>${mysql.version}</version>
     </dependency>
 
-    <!-- Lombok -->
+
     <dependency>
       <groupId>org.projectlombok</groupId>
       <artifactId>lombok</artifactId>
@@ -79,7 +76,7 @@
       <scope>provided</scope>
     </dependency>
 
-    <!-- SLF4J -->
+
     <dependency>
       <groupId>org.slf4j</groupId>
       <artifactId>slf4j-simple</artifactId>
@@ -106,12 +103,12 @@
         <version>3.4.0</version>
         <configuration>
           <failOnMissingWebXml>false</failOnMissingWebXml>
-          <!-- Force l'inclusion des dépendances -->
+
           <archiveClasses>false</archiveClasses>
         </configuration>
       </plugin>
 
-      <!-- Plugin pour copier explicitement les dépendances -->
+
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-dependency-plugin</artifactId>

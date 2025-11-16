@@ -4,7 +4,6 @@ import com.tripplanner.models.Match;
 import com.tripplanner.models.Stade;
 import com.tripplanner.services.MatchService;
 import com.tripplanner.services.StadeService;
-
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.*;
@@ -20,9 +19,7 @@ public class AdminMatchesServlet extends HttpServlet {
     private final StadeService stadeService = new StadeService();
 
     @Override
-    protected void doGet(HttpServletRequest request, HttpServletResponse response)
-            throws ServletException, IOException {
-
+    protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         String action = request.getParameter("action");
 
         if (action == null || action.equals("list")) {
@@ -32,35 +29,38 @@ public class AdminMatchesServlet extends HttpServlet {
             return;
         }
 
-        if (action.equals("create")) {
+        if ("create".equals(action)) {
             List<Stade> stades = stadeService.getAllStades();
             request.setAttribute("stades", stades);
             request.getRequestDispatcher("/WEB-INF/views/admin/matchForm.jsp").forward(request, response);
             return;
         }
 
-        if (action.equals("edit")) {
-            Long id = Long.parseLong(request.getParameter("id"));
-            Match match = matchService.getMatchById(id);
-            List<Stade> stades = stadeService.getAllStades();
-
-            request.setAttribute("match", match);
-            request.setAttribute("stades", stades);
-            request.getRequestDispatcher("/WEB-INF/views/admin/matchForm.jsp").forward(request, response);
+        if ("edit".equals(action)) {
+            try {
+                Long id = Long.parseLong(request.getParameter("id"));
+                Match match = matchService.getMatchById(id);
+                List<Stade> stades = stadeService.getAllStades();
+                request.setAttribute("match", match);
+                request.setAttribute("stades", stades);
+                request.getRequestDispatcher("/WEB-INF/views/admin/matchForm.jsp").forward(request, response);
+            } catch (Exception e) {
+                response.sendRedirect("adminmatches?action=list");
+            }
             return;
         }
 
-        if (action.equals("delete")) {
-            Long id = Long.parseLong(request.getParameter("id"));
-            matchService.deleteMatch(id);
+        if ("delete".equals(action)) {
+            try {
+                Long id = Long.parseLong(request.getParameter("id"));
+                matchService.deleteMatch(id);
+            } catch (Exception ignored) {}
             response.sendRedirect("adminmatches?action=list");
         }
     }
 
     @Override
-    protected void doPost(HttpServletRequest request, HttpServletResponse response)
-            throws IOException {
-
+    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws IOException {
         String action = request.getParameter("action");
 
         try {
@@ -68,11 +68,10 @@ public class AdminMatchesServlet extends HttpServlet {
             Stade stade = stadeService.getById(stadeId);
 
             Match match;
-
             if ("update".equals(action)) {
                 Long id = Long.parseLong(request.getParameter("id"));
                 match = matchService.getMatchById(id);
-            } else { // create
+            } else {
                 match = new Match();
             }
 

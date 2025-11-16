@@ -21,6 +21,7 @@
 <body>
 <h1><%= isEdit ? "Modifier" : "Ajouter" %> un Événement</h1>
 <form action="adminEvent?action=<%= isEdit ? "update" : "create" %>" method="post">
+
     <% if(isEdit){ %>
     <input type="hidden" name="id" value="<%= event.getId() %>">
     <% } %>
@@ -42,6 +43,8 @@
 
     <label>Description :</label>
     <input type="text" name="description" value="<%= isEdit ? event.getDescription() : "" %>">
+    <label>Prix :</label>
+    <input type="number" step="0.01" name="price" value="<%= isEdit ? event.getPrice() : "" %>" required>
 
     <button type="submit"><%= isEdit ? "Mettre à jour" : "Ajouter" %></button>
 </form>

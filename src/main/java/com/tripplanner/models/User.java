@@ -21,13 +21,13 @@ public class User {
     private String passwordHash;
 
     @Column(nullable = false)
-    private String role = "USER"; // USER, ADMIN
+    private String role = "USER";
 
-    // Relations
+
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Trip> trips;
 
-    // Constructeurs
+
     public User() {}
 
     public User(String fullName, String email, String passwordHash) {
@@ -37,7 +37,7 @@ public class User {
 
     }
 
-    // Getters et Setters
+
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 

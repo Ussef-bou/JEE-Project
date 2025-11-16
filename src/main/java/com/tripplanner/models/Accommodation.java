@@ -33,13 +33,13 @@ public class Accommodation {
     @JoinColumn(name = "trip_id")
     private Trip trip;
 
-    // --- Constructeurs ---
 
-    // ✅ Obligatoire pour Hibernate
+
+
     public Accommodation() {
     }
 
-    // ✅ Constructeur complet
+
     public Accommodation(String name, String type, double price, String address, int stars, LocalDate checkIn, LocalDate checkOut) {
         this.name = name;
         this.type = type;
@@ -50,7 +50,7 @@ public class Accommodation {
         this.checkOut = checkOut;
     }
 
-    // ✅ Constructeur simplifié (celui utilisé dans AccommodationService)
+
     public Accommodation(String name, String type, double price, String address) {
         this.name = name;
         this.type = type;
@@ -58,7 +58,7 @@ public class Accommodation {
         this.address = address;
     }
 
-    // --- Getters et Setters ---
+
 
     public Long getId() {
         return id;
@@ -145,7 +145,7 @@ public class Accommodation {
     }
 
 
-    // --- Méthode utilitaire ---
+
     @Override
     public String toString() {
         return "Accommodation{" +

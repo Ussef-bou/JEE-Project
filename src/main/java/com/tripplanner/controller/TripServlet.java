@@ -29,7 +29,7 @@ public class TripServlet extends HttpServlet {
             case "create":
                 request.setAttribute("destinations", tripService.getAllDestinations());
                 request.setAttribute("activities", activityService.getAllActivities());
-                request.getRequestDispatcher("/WEB-INF/views/trips/createTrip.jsp").forward(request, response);
+                request.getRequestDispatcher("/WEB-INF/views/trips/create.jsp").forward(request, response);
                 break;
             case "list":
             default:

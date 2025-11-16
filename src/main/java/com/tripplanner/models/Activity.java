@@ -16,16 +16,16 @@ public class Activity {
     private double price;
     private String description;
 
-    private LocalDateTime startTime; // Heure de début
-    private LocalDateTime endTime;   // Heure de fin
-    private boolean requiresGuide;
+    private LocalDateTime startTime;
+    private LocalDateTime endTime;
 
-    // Relation avec Destination
+
+
     @ManyToOne
     @JoinColumn(name = "destination_id")
     private Destination destination;
 
-    // Relation avec Event (ex : CAN 2025)
+
     @ManyToOne
     @JoinColumn(name = "event_id")
     private Event event;
@@ -33,16 +33,16 @@ public class Activity {
     @Column(nullable = false)
     private String city;
 
-    // Relation avec Trip
+
     @ManyToOne
     @JoinColumn(name = "trip_id")
     private Trip trip;
 
-    // --- Constructeurs ---
+
     public Activity() {}
 
     public Activity(String name, String category, double price, String description,
-                    LocalDateTime startTime, LocalDateTime endTime,Trip trip) {
+                    LocalDateTime startTime, LocalDateTime endTime, Trip trip, String city) {
         this.name = name;
         this.category = category;
         this.price = price;
@@ -50,10 +50,11 @@ public class Activity {
         this.startTime = startTime;
         this.endTime = endTime;
         this.trip = trip;
-
+        this.city = city;
     }
 
-    // --- Getters & Setters ---
+
+
     public Long getId() { return id; }
 
     public String getName() { return name; }

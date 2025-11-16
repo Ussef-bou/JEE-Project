@@ -21,7 +21,7 @@
 <body>
 <jsp:include page="navbar.jsp" />
 <h1>Liste des Matchs</h1>
-<a href="adminmatches?action=create" class="btn">➕ Ajouter un Match</a>
+<a href="adminmatches?action=create" class="btn">Ajouter un Match</a>
 <table>
     <tr>
         <th>ID</th>
@@ -38,10 +38,10 @@
             <td>${m.id}</td>
             <td>${m.teamA}</td>
             <td>${m.teamB}</td>
-            <td>${m.stadium}</td>
-            <td>${m.date}</td>
-            <td>${m.time}</td>
-            <td>${m.tournament}</td>
+            <td><c:out value="${m.stade != null ? m.stade.nom : '—'}"/></td>
+            <td><c:out value="${m.date != null ? m.date : '—'}"/></td>
+            <td><c:out value="${m.time != null ? m.time : '—'}"/></td>
+            <td><c:out value="${m.tournament != null ? m.tournament : '—'}"/></td>
             <td>
                 <a href="adminmatches?action=edit&id=${m.id}" class="action">✏</a>
                 <a href="adminmatches?action=delete&id=${m.id}" onclick="return confirm('Voulez-vous vraiment supprimer ce match ?');" class="action">🗑</a>
